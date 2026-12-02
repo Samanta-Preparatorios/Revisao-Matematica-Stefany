@@ -164,7 +164,139 @@
     @media(max-width:900px){.header-row{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.hero-inner{grid-template-columns:1fr}.hero-board{margin:0;max-width:580px}.grid-3{grid-template-columns:1fr 1fr}}
     @media(max-width:680px){.container{width:min(100% - 26px,var(--max))}.brand{align-items:flex-start;gap:12px;flex-direction:column}.brand img{width:230px;max-width:88vw}.brand-copy{border-left:0;border-top:1px solid #555;padding:8px 0 0;max-width:100%}.nav{gap:12px}.nav a{font-size:12px}.hero-inner{padding-block:42px;gap:24px}.hero p{font-size:16px}.hero-board{grid-template-columns:1fr 1fr}.hero-tile{min-height:125px;padding:15px}.section{padding-block:46px}.grid-2,.grid-3,.topic-grid,.question-list,.key-list{grid-template-columns:1fr}.question-top{align-items:stretch}.student-fields{grid-template-columns:1fr}.progress-area{max-width:none}.result-grid{grid-template-columns:1fr}.analysis-boxes{grid-template-columns:1fr}.topic-result{grid-template-columns:1fr 1.3fr 42px}.result-stats{grid-template-columns:repeat(3,1fr)}.card{padding:19px}.visual-panel{padding:14px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+
+    /* Estrutura e leitura mobile-first alinhadas ao material de Língua Portuguesa */
+    html,body{width:100%;max-width:100%;overflow-x:hidden}
+    img,svg,canvas,video{max-width:100%}
+    .container,main,header,footer{min-width:0}
+    .brand,.brand-copy,.hero-inner,.hero-inner>div,.card,.question,.results-panel,.analysis-box,.study-plan{min-width:0}
+    .nav{max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:8px 0}
+    .nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px}
+    .hero h1,.hero p,.section-intro,.question h3,.option span,.key-item p{overflow-wrap:anywhere}
+    .question-list{grid-template-columns:1fr 1fr}
+    .key-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .key-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+    .key-item h3{font-size:16px;margin-bottom:8px}
+    .key-item p{font-size:14px;margin:8px 0 0}
+    .answer{font-weight:800;color:#26724e;background:#e9f5ee;border-radius:9px;padding:9px 11px}
+    [hidden]{display:none!important}
+    .results-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+    .section-head{max-width:820px;margin-bottom:28px}
+    .result-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+    .stat{min-width:0}
+    .stat strong{overflow-wrap:anywhere}
+    .option{touch-action:manipulation}
+    @media(max-width:900px){
+      .header-row{align-items:flex-start;flex-direction:column;gap:12px}
+      .brand{width:100%;flex-wrap:nowrap}
+      .brand img{width:clamp(165px,34vw,235px);max-width:45%}
+      .nav{width:100%;justify-content:flex-start}
+      .hero-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+      .hero-board{margin:0;max-width:100%}
+      .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:650px){
+      html{scroll-padding-top:12px}
+      body{font-size:15px;line-height:1.58}
+      .container{width:calc(100% - 26px)}
+      .header-row{padding:10px 0 8px;gap:8px}
+      .brand{align-items:center;gap:10px;flex-direction:row}
+      .brand img{width:clamp(138px,44vw,188px);max-width:48%}
+      .brand-copy{font-size:11px;line-height:1.35;padding-left:10px}
+      .brand-copy strong{font-size:12px;margin-bottom:3px}
+      .nav{gap:7px;border-top:1px solid rgba(255,255,255,.16)}
+      .nav a{font-size:12px;padding:8px 10px;min-height:42px}
+      .hero-inner{padding-block:34px 36px;gap:20px}
+      .hero h1{font-size:clamp(31px,8.5vw,42px);line-height:1.08;margin:10px 0 13px}
+      .hero p{font-size:15px;line-height:1.58;margin-bottom:18px}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+      .hero-actions .btn{width:100%}
+      .hero-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .hero-tile{padding:14px;min-height:125px;border-radius:15px}
+      .hero-tile strong{font-size:29px}
+      .hero-tile span{font-size:12px;line-height:1.4}
+      .hero-tile.wide{min-height:94px;padding:13px}
+      .hero-tile.wide strong{font-size:19px}
+      .section{padding-block:36px}
+      .section-head{margin-bottom:19px}
+      h2{font-size:clamp(24px,6.4vw,31px);line-height:1.16}
+      .section-intro{font-size:14px}
+      h3{font-size:18px}
+      .grid-2,.grid-3,.topic-grid{grid-template-columns:minmax(0,1fr)}
+      .card,.visual-panel,.question,.results-panel{padding:15px;border-radius:16px}
+      .question-list,.key-list{grid-template-columns:minmax(0,1fr);gap:10px}
+      .question{padding:15px}
+      .question-head{gap:8px;flex-wrap:wrap}
+      .question h3{font-size:15px;line-height:1.48}
+      .options{grid-template-columns:minmax(0,1fr);gap:9px}
+      .option{min-height:52px;padding:12px 11px}
+      .option span{font-size:14px;line-height:1.45}
+      .question-top{align-items:stretch;flex-direction:column;gap:10px}
+      .progress-area{width:100%;min-width:0;max-width:none}
+      .quiz-actions{display:grid;grid-template-columns:1fr;gap:9px}
+      .quiz-actions button{width:100%;min-height:48px}
+      .hint{font-size:12px;line-height:1.45}
+      .result-grid{grid-template-columns:1fr;gap:18px}
+      .result-grid>div:first-child{display:flex;flex-direction:column;align-items:center}
+      .pie-chart{width:150px;height:150px}
+      .result-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      .stat{padding:8px 6px}
+      .stat strong{font-size:1.05rem}
+      .stat span{font-size:11px}
+      .analysis-boxes{grid-template-columns:1fr;gap:10px}
+      .analysis-box,.study-plan{padding:14px}
+      .topic-result{grid-template-columns:1fr auto;gap:6px}
+      .topic-result .bar{grid-column:1/-1}
+      .key-item{padding:14px}
+      .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+      table{min-width:520px}
+      .visual-panel svg{height:auto;max-width:100%}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+    }
+    @media(max-width:390px){
+      .container{width:calc(100% - 22px)}
+      .brand img{width:142px}
+      .brand-copy{font-size:10px}
+      .brand-copy strong{font-size:11px}
+      .hero h1{font-size:30px}
+      .hero-tile{padding:11px;min-height:118px}
+      .hero-tile strong{font-size:26px}
+      .result-stats{grid-template-columns:1fr 1fr}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+  
+.element-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+  margin:14px 0 8px;
+  padding:13px 14px;
+  background:#fff8f1;
+  border:1px solid #ead8c7;
+  border-radius:14px;
+}
+.element-legend .legend-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  color:#4f463f;
+  font-size:.88rem;
+  line-height:1.4;
+}
+.element-legend .legend-item strong{color:#211b17}
+.legend-symbol{display:inline-block;flex:0 0 22px}
+.legend-edge{height:5px;border-radius:9px;background:#dc2638}
+.legend-vertex{width:15px;height:15px;border-radius:50%;background:#1769d2;margin-inline:3px}
+.legend-face{height:18px;border-radius:4px;background:#28a65a;border:1px solid #178344}
+.legend-prism{height:18px;border-radius:4px;background:#f47b20;border:1px solid #c85e0d}
+@media(max-width:650px){
+  .element-legend{grid-template-columns:1fr;gap:9px;padding:12px}
+  .element-legend .legend-item{font-size:.84rem}
+}
+
+</style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -176,7 +308,7 @@
         <div class="brand-copy"><strong>Material de revisão • AV2</strong>Matemática — 9º ano<br>IV unidade / Ensino Fundamental II</div>
       </div>
       <nav class="nav" aria-label="Navegação principal">
-        <a href="#roteiro">Visão geral</a><a href="#percentuais">Porcentagens</a><a href="#geometria">Geometria espacial</a><a href="#questionario">Questionário</a><a href="#gabarito" id="gabaritoNav" hidden>Gabarito</a>
+        <a href="#roteiro">Visão geral</a><a href="#percentuais">Porcentagens</a><a href="#geometria">Geometria espacial</a><a href="#questionario">Questionário</a><a href="#results" id="resultsNav" hidden>Diagnóstico</a><a href="#gabarito" id="gabaritoNav" hidden>Gabarito</a>
       </nav>
     </div>
   </header>
@@ -193,14 +325,14 @@
         <div class="hero-board" aria-label="Conteúdos desta revisão">
           <div class="hero-tile"><strong>15</strong><span>Acréscimos e descontos percentuais</span></div>
           <div class="hero-tile"><strong>16</strong><span>Volumes de prismas e cilindros</span></div>
-          <div class="hero-tile wide"><div><strong>20 questões</strong><span>Com gabarito comentado e análise por conteúdo</span></div><b>✓</b></div>
+          <div class="hero-tile wide"><div><strong>40 questões</strong><span>Com gabarito comentado e análise por conteúdo</span></div><b>✓</b></div>
         </div>
       </div>
     </section>
 
     <section class="section" id="roteiro">
       <div class="container">
-        <div class="section-head"><div class="section-kicker">Como usar este material</div><h2>Seu roteiro de estudo</h2><p class="section-intro">Leia os resumos, observe os exemplos resolvidos e depois responda às 20 questões sem consultar o gabarito. Ao finalizar, o painel identifica seus pontos fortes e os assuntos que precisam de reforço.</p></div>
+        <div class="section-head"><div class="section-kicker">Como usar este material</div><h2>Seu roteiro de estudo</h2><p class="section-intro">Leia os resumos, observe os exemplos resolvidos e depois responda às 40 questões sem consultar o gabarito. Ao finalizar, o painel identifica seus pontos fortes e os assuntos que precisam de reforço.</p></div>
         <div class="grid-3">
           <article class="card"><span class="tag">Parte 1</span><h3>Porcentagem</h3><p>Transformar taxas em números decimais, calcular porcentagens, encontrar valores após aumentos ou descontos e compreender taxas sucessivas.</p><div class="chips"><span class="chip">Acréscimo</span><span class="chip">Desconto</span><span class="chip">Taxas sucessivas</span></div></article>
           <article class="card"><span class="tag">Parte 2</span><h3>Prismas e poliedros</h3><p>Reconhecer faces, vértices e arestas, aplicar a relação de Euler e calcular o volume de prismas a partir da área da base.</p><div class="chips"><span class="chip">Euler</span><span class="chip">Área da base</span><span class="chip">Volume</span></div></article>
@@ -286,17 +418,44 @@
           </article>
           <div class="visual-panel">
             <h3>Observe um prisma retangular</h3>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Desenho esquemático de um prisma retangular com indicação de uma face, uma aresta e um vértice">
-              <polygon points="130,95 330,95 415,45 215,45" fill="#ffe1c6" stroke="#3b3028" stroke-width="3"/>
-              <polygon points="130,95 130,235 330,235 330,95" fill="#f47b20" fill-opacity=".72" stroke="#3b3028" stroke-width="3"/>
-              <polygon points="330,95 415,45 415,185 330,235" fill="#d96613" fill-opacity=".75" stroke="#3b3028" stroke-width="3"/>
-              <path d="M130 235 L215 185 L415 185" fill="none" stroke="#3b3028" stroke-width="2" stroke-dasharray="7 6"/>
-              <path d="M215 45 L215 185" fill="none" stroke="#3b3028" stroke-width="2" stroke-dasharray="7 6"/>
-              <circle cx="330" cy="95" r="6" fill="#171717"/><path d="M330 95 L385 16" stroke="#171717" stroke-width="2"/><text x="390" y="18" font-size="15" fill="#171717" font-weight="700">Vértice</text>
-              <path d="M330 170 L465 230" stroke="#171717" stroke-width="2"/><text x="470" y="235" font-size="15" fill="#171717" font-weight="700">Face</text>
-              <path d="M130 165 L50 165" stroke="#171717" stroke-width="2"/><text x="12" y="157" font-size="15" fill="#171717" font-weight="700">Aresta</text>
+            <svg viewBox="0 0 560 320" role="img" aria-label="Prisma retangular laranja. Uma face está destacada em verde, uma aresta em vermelho e um vértice em azul.">
+              <title>Elementos de um prisma retangular</title>
+              <desc>O sólido permanece laranja. A face frontal recebe uma sobreposição verde translúcida, a aresta vertical frontal esquerda aparece em vermelho e o vértice superior frontal direito aparece como um ponto azul.</desc>
+
+              <!-- Faces do prisma: tonalidades de laranja para manter a leitura do sólido -->
+              <polygon points="130,95 330,95 415,45 215,45"
+                       fill="#ffd9b8" stroke="#3b3028" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="130,95 130,235 330,235 330,95"
+                       fill="#f47b20" stroke="#3b3028" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="330,95 415,45 415,185 330,235"
+                       fill="#df762f" stroke="#3b3028" stroke-width="3" stroke-linejoin="round"/>
+
+              <!-- Arestas não visíveis -->
+              <path d="M130 235 L215 185 L415 185"
+                    fill="none" stroke="#3b3028" stroke-width="2.5" stroke-dasharray="8 7"/>
+              <path d="M215 45 L215 185"
+                    fill="none" stroke="#3b3028" stroke-width="2.5" stroke-dasharray="8 7"/>
+
+              <!-- Face destacada em verde: região plana, não uma linha ou um ponto -->
+              <polygon points="130,95 330,95 330,235 130,235"
+                       fill="#28a65a" fill-opacity=".36"
+                       stroke="#178344" stroke-width="2.5" stroke-linejoin="round"/>
+
+              <!-- Aresta destacada em vermelho: segmento entre dois vértices -->
+              <path d="M130 95 L130 235"
+                    fill="none" stroke="#dc2638" stroke-width="8" stroke-linecap="round"/>
+
+              <!-- Vértice destacado em azul: ponto de encontro das arestas -->
+              <circle cx="330" cy="95" r="9" fill="#1769d2" stroke="#ffffff" stroke-width="2.5"/>
             </svg>
-            <p class="visual-caption">Esquema original para identificar os elementos; as linhas tracejadas representam arestas não visíveis.</p>
+
+            <div class="element-legend" aria-label="Legenda das cores do prisma">
+              <div class="legend-item"><span class="legend-symbol legend-edge"></span><span><strong>Aresta</strong> — segmento de encontro entre duas faces</span></div>
+              <div class="legend-item"><span class="legend-symbol legend-vertex"></span><span><strong>Vértice</strong> — ponto de encontro das arestas</span></div>
+              <div class="legend-item"><span class="legend-symbol legend-face"></span><span><strong>Face</strong> — superfície plana do sólido</span></div>
+              <div class="legend-item"><span class="legend-symbol legend-prism"></span><span><strong>Prisma</strong> — sólido geométrico representado</span></div>
+            </div>
+            <p class="visual-caption">As cores identificam cada elemento; as linhas tracejadas representam arestas que ficam ocultas na perspectiva.</p>
           </div>
         </div>
 
@@ -389,21 +548,25 @@
 
     <section class="section alt" id="questionario">
       <div class="container">
-        <div class="section-head"><div class="section-kicker">Agora é sua vez</div><h2>Questionário de aprendizagem</h2><p class="section-intro">São 20 questões de múltipla escolha, com quatro alternativas cada. Marque uma alternativa por questão. Ao concluir, veja seu percentual de acertos, o desempenho por assunto e as recomendações de estudo.</p></div>
+        <div class="section-head"><div class="section-kicker">Agora é sua vez</div><h2>Questionário de aprendizagem</h2><p class="section-intro">São 40 questões de múltipla escolha, com quatro alternativas cada. Marque uma alternativa por questão. Você pode finalizar mesmo que deixe itens em branco; depois verá o percentual de acertos, o desempenho por assunto e as recomendações de estudo.</p></div>
         <div class="question-top">
-          <div class="progress-area"><div class="progress-label"><span>Questões respondidas</span><span id="progressText">0 de 20</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+          <div class="progress-area"><div class="progress-label"><span>Questões respondidas</span><span id="progressText">0 de 40</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
         </div>
         <form id="quizForm">
           <div class="question-list" id="questionList"></div>
           <div class="quiz-actions">
             <button class="action-btn" id="submitBtn" type="submit" disabled>Finalizar e ver meu desempenho</button>
             <button class="secondary-btn" id="clearBtn" type="button">Limpar respostas</button>
-            <span class="hint" id="quizHint">Responda às 20 questões e finalize para liberar o gabarito comentado.</span>
+            <span class="hint" id="quizHint">Responda às 40 questões ou finalize sua tentativa para liberar o gabarito comentado.</span>
           </div>
         </form>
+      </div>
+    </section>
 
-        <section class="results" id="results" aria-live="polite" hidden>
-          <div class="section-kicker">Resultado do questionário</div><h2 id="resultHeading">Seu desempenho</h2>
+    <section class="section" id="results" aria-live="polite" hidden>
+      <div class="container">
+        <div class="results-panel">
+          <div class="section-kicker">Diagnóstico da aprendizagem</div><h2 id="resultHeading">Seu desempenho</h2><p class="section-intro">Veja o percentual geral, compare os resultados por conteúdo e use as recomendações para organizar a próxima revisão.</p>
           <div class="result-grid">
             <div>
               <div class="pie-chart" id="pieChart" role="img" aria-label="Gráfico de pizza com percentual de acertos e erros"><div class="pie-center"><strong id="scorePct">0%</strong><span>de acertos</span></div></div>
@@ -413,6 +576,7 @@
               <div class="result-stats">
                 <div class="stat"><strong id="correctCount">0</strong><span>Acertos</span></div>
                 <div class="stat"><strong id="wrongCount">0</strong><span>Erros</span></div>
+                <div class="stat"><strong id="blankCount">0</strong><span>Em branco</span></div>
                 <div class="stat"><strong id="gradeLabel">—</strong><span>Faixa</span></div>
               </div>
               <p id="resultSummary">A análise aparecerá aqui.</p>
@@ -426,12 +590,14 @@
           </div>
           <div class="study-plan"><h3>Estudo orientado a partir das respostas</h3><div id="studyPlan"></div></div>
           <div class="quiz-actions"><button type="button" class="secondary-btn" id="retryBtn">Refazer questionário</button><span class="hint">O resultado é calculado nesta página; as respostas não são enviadas para um servidor.</span></div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <details class="answer-key" id="gabarito" hidden>
-          <summary>Gabarito comentado — resolução das questões</summary>
-          <div class="key-list" id="answerKeyList"></div>
-        </details>
+    <section class="section alt" id="gabarito" hidden>
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Correção • Resolução passo a passo</div><h2>Gabarito comentado</h2><p class="section-intro">Consulte a alternativa correta e acompanhe o raciocínio utilizado em cada questão. Compare a resolução com o caminho que você utilizou.</p></div>
+        <div class="key-list" id="answerKeyList"></div>
       </div>
     </section>
   </main>
@@ -445,11 +611,11 @@
 
   <script>
     const topics = [
-      {name:'Porcentagem: cálculo e variação', ids:[1,2,3,4], guide:'Revise a transformação de porcentagem em fração ou decimal. Treine calcular p% de um valor e descobrir a taxa de aumento ou redução dividindo a variação pelo valor inicial.'},
-      {name:'Acréscimos sucessivos e juros', ids:[5,6,7,8], guide:'Pratique o fator multiplicativo. Em mudanças sucessivas, use o valor atualizado como nova base. Em desvalorização, compare a recuperação com o valor já reduzido, não com o valor original.'},
-      {name:'Poliedros e relação de Euler', ids:[9,10,11,12], guide:'Faça desenhos e conte faces, vértices e arestas. Depois confira os valores pela relação V − A + F = 2. Memorize os cinco poliedros de Platão e suas quantidades.'},
-      {name:'Prismas: volume e unidades', ids:[13,14,15,16], guide:'Identifique a base, calcule sua área e só então multiplique pela altura do prisma. Reforce área de triângulos, volume de paralelepípedos e a conversão 1 L = 1.000 cm³.'},
-      {name:'Cilindros: volume e área', ids:[17,18,19,20], guide:'Separe as fórmulas: volume πr²h, área lateral 2πrh e área total 2πr(h + r). Confira se foi dado raio ou diâmetro e não esqueça as unidades.'}
+      {name:'Porcentagem: cálculo e variação', ids:[1,2,3,4,21,22,23,24], guide:'Revise a transformação de porcentagem em fração ou decimal. Treine calcular p% de um valor e descobrir a taxa de aumento ou redução dividindo a variação pelo valor inicial.'},
+      {name:'Acréscimos sucessivos e juros', ids:[5,6,7,8,25,26,27,28], guide:'Pratique o fator multiplicativo. Em mudanças sucessivas, use o valor atualizado como nova base. Em desvalorização, compare a recuperação com o valor já reduzido, não com o valor original.'},
+      {name:'Poliedros e relação de Euler', ids:[9,10,11,12,29,30,31,32], guide:'Faça desenhos e conte faces, vértices e arestas. Depois confira os valores pela relação V − A + F = 2. Memorize os cinco poliedros de Platão e suas quantidades.'},
+      {name:'Prismas: volume e unidades', ids:[13,14,15,16,33,34,35,36], guide:'Identifique a base, calcule sua área e só então multiplique pela altura do prisma. Reforce área de triângulos, volume de paralelepípedos e a conversão 1 L = 1.000 cm³.'},
+      {name:'Cilindros: volume e área', ids:[17,18,19,20,37,38,39,40], guide:'Separe as fórmulas: volume πr²h, área lateral 2πrh e área total 2πr(h + r). Confira se foi dado raio ou diâmetro e não esqueça as unidades.'}
     ];
     const questions = [
       {topic:0,prompt:'Uma mochila custa R$ 350,00. Uma loja oferece desconto de 12%. Qual é o valor do desconto?',options:['R$ 24,00','R$ 35,00','R$ 42,00','R$ 48,00'],answer:2,explain:'Converta 12% em 0,12 e multiplique pelo preço: 350 × 0,12 = 42. O desconto é de R$ 42,00.'},
@@ -471,7 +637,32 @@
       {topic:4,prompt:'Um cilindro tem raio de 3 cm e altura de 5 cm. Considerando π = 3,14, qual é o volume?',options:['47,10 cm³','94,20 cm³','141,30 cm³','282,60 cm³'],answer:2,explain:'Use V = πr²h. Então V = 3,14 × 3² × 5 = 3,14 × 9 × 5 = 141,30 cm³.'},
       {topic:4,prompt:'A área lateral de um cilindro de raio 4 cm e altura 6 cm é, considerando π = 3,14:',options:['75,36 cm²','100,48 cm²','150,72 cm²','301,44 cm²'],answer:2,explain:'A área lateral é Sₗ = 2πrh. Substituindo: 2 × 3,14 × 4 × 6 = 150,72 cm².'},
       {topic:4,prompt:'Um cilindro tem raio 3 cm e altura 4 cm. Qual é a área total, considerando π = 3,14?',options:['75,36 cm²','94,20 cm²','131,88 cm²','150,72 cm²'],answer:2,explain:'A área total é a área lateral mais as duas bases: Sₜ = 2πr(h + r). Logo, 2 × 3,14 × 3 × (4 + 3) = 131,88 cm².'},
-      {topic:4,prompt:'Um cilindro tem diâmetro de 10 cm e altura de 20 cm. Considerando π = 3,14, qual é sua capacidade aproximada em litros?',options:['0,785 L','1,57 L','3,14 L','15,7 L'],answer:1,explain:'O raio é metade do diâmetro: r = 5 cm. V = 3,14 × 5² × 20 = 1.570 cm³. Como 1.000 cm³ = 1 L, a capacidade é 1,57 L.'}
+      {topic:4,prompt:'Um cilindro tem diâmetro de 10 cm e altura de 20 cm. Considerando π = 3,14, qual é sua capacidade aproximada em litros?',options:['0,785 L','1,57 L','3,14 L','15,7 L'],answer:1,explain:'O raio é metade do diâmetro: r = 5 cm. V = 3,14 × 5² × 20 = 1.570 cm³. Como 1.000 cm³ = 1 L, a capacidade é 1,57 L.'},
+
+      {topic:0,prompt:'Quanto corresponde a 18% de R$ 250,00?',options:['R$ 35,00','R$ 40,00','R$ 45,00','R$ 50,00'],answer:2,explain:'Transforme 18% em 0,18 e multiplique: 250 × 0,18 = 45. Portanto, 18% de R$ 250,00 corresponde a R$ 45,00.'},
+      {topic:0,prompt:'Um produto custava R$ 125,00 e passou a custar R$ 135,00. Qual foi o percentual de aumento?',options:['6%','8%','10%','12%'],answer:1,explain:'A variação foi 135 − 125 = R$ 10,00. Dividindo pelo valor inicial: 10 ÷ 125 = 0,08. Em porcentagem, o aumento foi de 8%.'},
+      {topic:0,prompt:'Após receber um desconto de 25%, uma mochila passou a custar R$ 180,00. Qual era o preço antes do desconto?',options:['R$ 220,00','R$ 225,00','R$ 230,00','R$ 240,00'],answer:3,explain:'Depois do desconto restaram 75% do preço inicial. Assim, 0,75 × V = 180. Logo, V = 180 ÷ 0,75 = R$ 240,00.'},
+      {topic:0,prompt:'A quantidade de resíduos de uma escola caiu de 200 kg para 120 kg por semana. Qual foi o percentual de redução?',options:['30%','35%','40%','45%'],answer:2,explain:'A redução foi de 200 − 120 = 80 kg. A taxa é calculada sobre o valor inicial: 80 ÷ 200 × 100 = 40%.'},
+
+      {topic:1,prompt:'Um capital de R$ 100,00 recebe aumento de 10% e, depois, outro aumento de 10% sobre o novo valor. Qual é o valor final?',options:['R$ 110,00','R$ 120,00','R$ 121,00','R$ 122,00'],answer:2,explain:'Primeiro: 100 × 1,10 = R$ 110,00. Depois: 110 × 1,10 = R$ 121,00. Os aumentos sucessivos correspondem a um aumento total de 21%, e não de 20%.'},
+      {topic:1,prompt:'Depois de um desconto de 20%, um produto passou a custar R$ 640,00. Qual era o preço original?',options:['R$ 720,00','R$ 760,00','R$ 780,00','R$ 800,00'],answer:3,explain:'O preço final representa 80% do valor original. Portanto, 0,80 × V = 640; V = 640 ÷ 0,80 = R$ 800,00.'},
+      {topic:1,prompt:'R$ 1.000,00 são aplicados a juros compostos de 2% ao mês. Qual será o montante aproximado após dois meses?',options:['R$ 1.020,00','R$ 1.040,00','R$ 1.040,40','R$ 1.200,00'],answer:2,explain:'Em juros compostos, a taxa incide sobre o saldo atualizado: 1.000 × 1,02 × 1,02 = R$ 1.040,40.'},
+      {topic:1,prompt:'Um produto perde 25% do seu valor. Qual aumento percentual, calculado sobre o valor reduzido, é necessário para recuperar o preço original?',options:['25%','30%','33,33% aproximadamente','40%'],answer:2,explain:'Considere R$ 100,00. Após a redução de 25%, restam R$ 75,00. Para voltar a R$ 100,00, o aumento precisa ser de R$ 25,00 sobre 75: 25 ÷ 75 × 100 ≈ 33,33%.'},
+
+      {topic:2,prompt:'Um poliedro convexo possui 12 vértices e 8 faces. Quantas arestas ele possui?',options:['16','18','20','22'],answer:1,explain:'Pela relação de Euler, V − A + F = 2. Substituindo: 12 − A + 8 = 2; 20 − A = 2; portanto, A = 18 arestas.'},
+      {topic:2,prompt:'Um prisma de base triangular possui quantas faces, vértices e arestas, respectivamente?',options:['5 faces, 6 vértices e 9 arestas','5 faces, 9 vértices e 6 arestas','6 faces, 6 vértices e 9 arestas','6 faces, 9 vértices e 12 arestas'],answer:0,explain:'O prisma triangular tem duas bases triangulares e três faces laterais, totalizando 5 faces. São 3 vértices em cada base (6) e 3 arestas em cada base mais 3 laterais (9).'},
+      {topic:2,prompt:'O octaedro, um dos poliedros de Platão, possui:',options:['4 vértices, 4 faces e 6 arestas.','6 vértices, 8 faces e 12 arestas.','8 vértices, 6 faces e 12 arestas.','12 vértices, 8 faces e 6 arestas.'],answer:1,explain:'O octaedro possui 6 vértices, 8 faces triangulares e 12 arestas. A relação de Euler é satisfeita: 6 − 12 + 8 = 2.'},
+      {topic:2,prompt:'Uma pirâmide de base quadrada possui quantas faces, vértices e arestas?',options:['4 faces, 4 vértices e 8 arestas','5 faces, 5 vértices e 8 arestas','5 faces, 8 vértices e 5 arestas','6 faces, 5 vértices e 10 arestas'],answer:1,explain:'A pirâmide tem uma base quadrada e quatro faces laterais triangulares: 5 faces. Possui 4 vértices na base e 1 no ápice: 5 vértices. São 4 arestas da base e 4 laterais: 8 arestas.'},
+
+      {topic:3,prompt:'Uma caixa em forma de prisma retangular mede 7 cm de comprimento, 4 cm de largura e 9 cm de altura. Qual é seu volume?',options:['126 cm³','196 cm³','252 cm³','280 cm³'],answer:2,explain:'O volume é o produto das três dimensões: V = 7 × 4 × 9 = 252 cm³.'},
+      {topic:3,prompt:'A base de um prisma é um triângulo com 10 cm de base e 6 cm de altura. Se o prisma tem 8 cm de altura, qual é seu volume?',options:['120 cm³','180 cm³','240 cm³','480 cm³'],answer:2,explain:'A área triangular da base é A = (10 × 6) ÷ 2 = 30 cm². O volume do prisma é 30 × 8 = 240 cm³.'},
+      {topic:3,prompt:'Um prisma tem volume de 420 cm³ e área da base de 35 cm². Qual é a altura do prisma?',options:['10 cm','12 cm','14 cm','15 cm'],answer:1,explain:'Use V = A_base × h. Então, 420 = 35 × h; h = 420 ÷ 35 = 12 cm.'},
+      {topic:3,prompt:'Uma embalagem tem capacidade de 2,4 litros. Quantos centímetros cúbicos correspondem a esse volume?',options:['240 cm³','2.040 cm³','2.400 cm³','24.000 cm³'],answer:2,explain:'Como 1 L = 1.000 cm³, temos 2,4 × 1.000 = 2.400 cm³.'},
+
+      {topic:4,prompt:'Um cilindro tem raio de 2 cm e altura de 10 cm. Considerando π = 3,14, qual é seu volume?',options:['62,80 cm³','125,60 cm³','188,40 cm³','251,20 cm³'],answer:1,explain:'Use V = πr²h. V = 3,14 × 2² × 10 = 3,14 × 4 × 10 = 125,60 cm³.'},
+      {topic:4,prompt:'Um cilindro tem diâmetro de 8 cm e altura de 7 cm. Considerando π = 3,14, qual é sua área lateral?',options:['87,92 cm²','140,00 cm²','175,84 cm²','351,68 cm²'],answer:2,explain:'O raio é metade do diâmetro: r = 4 cm. A área lateral é Sₗ = 2πrh = 2 × 3,14 × 4 × 7 = 175,84 cm².'},
+      {topic:4,prompt:'Um cilindro tem raio de 2 cm e altura de 5 cm. Qual é sua área total, considerando π = 3,14?',options:['62,80 cm²','75,36 cm²','87,92 cm²','100,48 cm²'],answer:2,explain:'A área total é Sₜ = 2πr(h + r). Assim, 2 × 3,14 × 2 × (5 + 2) = 87,92 cm².'},
+      {topic:4,prompt:'Uma lata cilíndrica tem diâmetro de 6 cm e altura de 8 cm. Considerando π = 3,14, qual é o volume?',options:['113,04 cm³','150,72 cm³','226,08 cm³','452,16 cm³'],answer:2,explain:'O diâmetro é 6 cm, então o raio é 3 cm. V = πr²h = 3,14 × 3² × 8 = 3,14 × 9 × 8 = 226,08 cm³.'}
     ];
 
     const letters = ['A','B','C','D'];
@@ -502,8 +693,8 @@
       const count=responseCount();
       progressText.textContent=`${count} de ${questions.length}`;
       progressFill.style.width=`${count/questions.length*100}%`;
-      submitBtn.disabled=count!==questions.length;
-      quizHint.textContent=count===questions.length?'Tudo respondido. Você já pode finalizar.':`Faltam ${questions.length-count} questão(ões) para concluir.`;
+      submitBtn.disabled=count===0;
+      quizHint.textContent=count===questions.length?'Tudo respondido. Você já pode finalizar.':count===0?'Marque pelo menos uma alternativa para liberar a correção.':`Você respondeu ${count} de ${questions.length}. Pode finalizar agora ou continuar resolvendo.`;
     }
     quizForm.addEventListener('change',updateProgress);
 
@@ -532,29 +723,34 @@
 
     quizForm.addEventListener('submit',event=>{
       event.preventDefault();
-      if(responseCount()!==questions.length)return;
+      if(responseCount()===0)return;
       let correct=0;
       const counts=topics.map(()=>({correct:0,total:0}));
+      let blank=0;
       questions.forEach((q,i)=>{
-        const selected=Number(quizForm.querySelector(`input[name="q${i+1}"]:checked`).value);
+        const input=quizForm.querySelector(`input[name="q${i+1}"]:checked`);
         counts[q.topic].total++;
+        if(!input){blank++;return;}
+        const selected=Number(input.value);
         if(selected===q.answer){correct++;counts[q.topic].correct++;}
       });
-      const wrong=questions.length-correct;
+      const answered=questions.length-blank;
+      const wrong=answered-correct;
       const pct=Math.round(correct/questions.length*100);
       document.getElementById('scorePct').textContent=`${pct}%`;
       document.getElementById('correctCount').textContent=correct;
       document.getElementById('wrongCount').textContent=wrong;
+      document.getElementById('blankCount').textContent=blank;
       document.getElementById('gradeLabel').textContent=pct>=90?'Excelente':pct>=75?'Bom':pct>=50?'Em progresso':'Reforçar';
       document.getElementById('pieChart').style.background=`conic-gradient(var(--green) 0 ${pct}%,var(--red) ${pct}% 100%)`;
       document.getElementById('resultHeading').textContent='Seu desempenho';
-      document.getElementById('resultSummary').textContent=`Você acertou ${correct} de ${questions.length} questões e errou ${wrong}. ${pct>=90?'Ótimo domínio dos conteúdos avaliados!':pct>=75?'Bom resultado. Revise os erros para consolidar a aprendizagem.':pct>=50?'Você já demonstra conhecimentos importantes, mas precisa retomar alguns conceitos e procedimentos.':'Use o estudo orientado para reconstruir os conceitos passo a passo e depois tente novamente.'}`;
+      document.getElementById('resultSummary').textContent=`Você acertou ${correct} de ${questions.length} questões (${pct}%), errou ${wrong} e deixou ${blank} em branco. ${pct>=90?'Ótimo domínio dos conteúdos avaliados!':pct>=75?'Bom resultado. Revise os erros para consolidar a aprendizagem.':pct>=50?'Você já demonstra conhecimentos importantes, mas precisa retomar alguns conceitos e procedimentos.':'Use o estudo orientado para reconstruir os conceitos passo a passo e depois tente novamente.'}`;
       createTopicSummary(counts);
       results.hidden=false;
       const answerKey=document.getElementById('gabarito');
       answerKey.hidden=false;
-      answerKey.open=true;
       document.getElementById('gabaritoNav').hidden=false;
+      document.getElementById('resultsNav').hidden=false;
       results.scrollIntoView({behavior:'smooth',block:'start'});
     });
 
@@ -563,9 +759,9 @@
       updateProgress();
       results.hidden=true;
       const answerKey=document.getElementById('gabarito');
-      answerKey.open=false;
       answerKey.hidden=true;
       document.getElementById('gabaritoNav').hidden=true;
+      document.getElementById('resultsNav').hidden=true;
       document.getElementById('questionList').querySelectorAll('.option').forEach(label=>label.style.background='');
       document.getElementById('questionList').scrollIntoView({behavior:'smooth',block:'start'});
     }
