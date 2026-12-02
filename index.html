@@ -94,9 +94,6 @@
     .chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:#5b5148;font-weight:700}
     .table-note{font-size:12px;color:var(--muted);margin:9px 2px 0}
     .question-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-    .student-fields{display:grid;grid-template-columns:1.3fr .7fr;gap:12px;min-width:min(100%,460px)}
-    .field label{display:block;font-size:12px;font-weight:800;color:#594d42;margin-bottom:5px}
-    .field input{width:100%;border:1px solid #d8c9ba;border-radius:10px;background:#fff;padding:11px 12px;min-height:44px;color:#171717}
     .progress-area{min-width:220px;flex:1;max-width:340px}
     .progress-label{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#65584d;margin-bottom:6px}
     .progress-track{height:9px;background:#eadfd3;border-radius:20px;overflow:hidden}
@@ -146,6 +143,7 @@
     .study-plan h3{font-size:17px}
     .study-plan li{margin:7px 0;font-size:14px}
     .answer-key{margin-top:28px}
+    .answer-key[hidden]{display:none!important}
     .answer-key>summary{cursor:pointer;font-size:18px;font-weight:900;padding:17px 20px;background:#25211e;color:#fff;border-radius:14px;list-style:none}
     .answer-key>summary::-webkit-details-marker{display:none}
     .answer-key>summary:after{content:"＋";float:right;color:#ffad63}
@@ -178,7 +176,7 @@
         <div class="brand-copy"><strong>Material de revisão • AV2</strong>Matemática — 9º ano<br>IV unidade / Ensino Fundamental II</div>
       </div>
       <nav class="nav" aria-label="Navegação principal">
-        <a href="#roteiro">Visão geral</a><a href="#percentuais">Porcentagens</a><a href="#geometria">Geometria espacial</a><a href="#questionario">Questionário</a><a href="#gabarito">Gabarito</a>
+        <a href="#roteiro">Visão geral</a><a href="#percentuais">Porcentagens</a><a href="#geometria">Geometria espacial</a><a href="#questionario">Questionário</a><a href="#gabarito" id="gabaritoNav" hidden>Gabarito</a>
       </nav>
     </div>
   </header>
@@ -393,10 +391,6 @@
       <div class="container">
         <div class="section-head"><div class="section-kicker">Agora é sua vez</div><h2>Questionário de aprendizagem</h2><p class="section-intro">São 20 questões de múltipla escolha, com quatro alternativas cada. Marque uma alternativa por questão. Ao concluir, veja seu percentual de acertos, o desempenho por assunto e as recomendações de estudo.</p></div>
         <div class="question-top">
-          <div class="student-fields">
-            <div class="field"><label for="studentName">Nome do estudante (opcional)</label><input id="studentName" name="studentName" autocomplete="name" placeholder="Digite seu nome"></div>
-            <div class="field"><label for="studentClass">Turma (opcional)</label><input id="studentClass" name="studentClass" placeholder="Ex.: 9º A"></div>
-          </div>
           <div class="progress-area"><div class="progress-label"><span>Questões respondidas</span><span id="progressText">0 de 20</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
         </div>
         <form id="quizForm">
@@ -404,7 +398,7 @@
           <div class="quiz-actions">
             <button class="action-btn" id="submitBtn" type="submit" disabled>Finalizar e ver meu desempenho</button>
             <button class="secondary-btn" id="clearBtn" type="button">Limpar respostas</button>
-            <span class="hint" id="quizHint">Responda às 20 questões para liberar a correção.</span>
+            <span class="hint" id="quizHint">Responda às 20 questões e finalize para liberar o gabarito comentado.</span>
           </div>
         </form>
 
@@ -434,8 +428,8 @@
           <div class="quiz-actions"><button type="button" class="secondary-btn" id="retryBtn">Refazer questionário</button><span class="hint">O resultado é calculado nesta página; as respostas não são enviadas para um servidor.</span></div>
         </section>
 
-        <details class="answer-key" id="gabarito">
-          <summary>Gabarito comentado — consulte após tentar resolver</summary>
+        <details class="answer-key" id="gabarito" hidden>
+          <summary>Gabarito comentado — resolução das questões</summary>
           <div class="key-list" id="answerKeyList"></div>
         </details>
       </div>
@@ -553,11 +547,14 @@
       document.getElementById('wrongCount').textContent=wrong;
       document.getElementById('gradeLabel').textContent=pct>=90?'Excelente':pct>=75?'Bom':pct>=50?'Em progresso':'Reforçar';
       document.getElementById('pieChart').style.background=`conic-gradient(var(--green) 0 ${pct}%,var(--red) ${pct}% 100%)`;
-      const name=document.getElementById('studentName').value.trim();
-      document.getElementById('resultHeading').textContent=name?`Resultado de ${name}`:'Seu desempenho';
+      document.getElementById('resultHeading').textContent='Seu desempenho';
       document.getElementById('resultSummary').textContent=`Você acertou ${correct} de ${questions.length} questões e errou ${wrong}. ${pct>=90?'Ótimo domínio dos conteúdos avaliados!':pct>=75?'Bom resultado. Revise os erros para consolidar a aprendizagem.':pct>=50?'Você já demonstra conhecimentos importantes, mas precisa retomar alguns conceitos e procedimentos.':'Use o estudo orientado para reconstruir os conceitos passo a passo e depois tente novamente.'}`;
       createTopicSummary(counts);
       results.hidden=false;
+      const answerKey=document.getElementById('gabarito');
+      answerKey.hidden=false;
+      answerKey.open=true;
+      document.getElementById('gabaritoNav').hidden=false;
       results.scrollIntoView({behavior:'smooth',block:'start'});
     });
 
@@ -565,7 +562,10 @@
       quizForm.reset();
       updateProgress();
       results.hidden=true;
-      document.getElementById('gabarito').open=false;
+      const answerKey=document.getElementById('gabarito');
+      answerKey.open=false;
+      answerKey.hidden=true;
+      document.getElementById('gabaritoNav').hidden=true;
       document.getElementById('questionList').querySelectorAll('.option').forEach(label=>label.style.background='');
       document.getElementById('questionList').scrollIntoView({behavior:'smooth',block:'start'});
     }
